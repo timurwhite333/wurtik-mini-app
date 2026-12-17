@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WURTIK | Portfolio</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080910;color:white;font-family:Arial,sans-serif;padding:18px 15px 40px}
+.app{max-width:520px;margin:auto}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.logo{font-size:21px;font-weight:900;letter-spacing:3px}
+.online{color:#55e6bd;font-size:12px}
+.hero{padding:25px 20px;border-radius:23px;background:linear-gradient(140deg,#242047,#131522 70%);border:1px solid #ffffff15}
+.avatar{width:65px;height:65px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,#a18aff,#6650e9);font-size:29px;font-weight:900}
+h1{font-size:30px;margin:17px 0 5px}
+.username{color:#a696ff}
+.bio{color:#c1c3d0;font-size:14px;line-height:1.6}
+.btn{display:block;text-align:center;padding:15px;border-radius:13px;text-decoration:none;font-weight:bold;margin-top:12px}
+.primary{background:#806bff;color:white}
+.secondary{background:#ffffff12;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 30px}
+.stat{background:#141622;padding:16px 5px;border-radius:15px;text-align:center;border:1px solid #ffffff0d}
+.stat b{font-size:23px}
+.stat small{display:block;color:#9296a9;font-size:10px;margin-top:6px}
+h2{font-size:21px;margin-bottom:15px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
+.filter{flex-shrink:0;padding:10px 14px;border:0;border-radius:20px;background:#191b29;color:#aaa;font-weight:bold}
+.filter.active{background:#806bff;color:white}
+.works{display:grid;gap:12px}
+.work{background:#151724;border:1px solid #ffffff10;padding:17px;border-radius:17px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.work-icon{width:53px;height:53px;border-radius:15px;display:grid;place-items:center;background:#282443;font-size:24px;flex-shrink:0}
+.work-info{flex:1}
+.work-info h3{margin:0 0 7px;font-size:15px}
+.work-info p{margin:0;color:#969bad;font-size:12px}
+.price{color:#a696ff;font-weight:bold;margin-top:9px;font-size:13px}
+.arrow{color:#999;font-size:23px}
+.about{background:#151724;padding:19px;border-radius:17px;margin-top:25px;line-height:1.6;color:#b9bdcc;font-size:13px}
+.footer{text-align:center;color:#666c80;font-size:11px;margin-top:25px}
+.modal{display:none;position:fixed;inset:0;background:#000c;align-items:flex-end;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-content{width:100%;max-width:500px;background:#191b29;border-radius:22px;padding:22px}
+.close{float:right;background:#333;color:white;border:0;padding:8px 12px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+<div class="logo">WURTIK.</div>
+<div class="online">● ONLINE</div>
+</div>
+
+<section class="hero">
+<div class="avatar">W</div>
+<h1>WURTIK</h1>
+<div class="username">@wurtiik</div>
+<p class="bio">
+Создаю современные сайты под ключ.
+Разрабатываю стильные лендинги, сайты для бизнеса
+и премиальные интернет-магазины.
+Помогаю брендам выглядеть дорого и привлекать клиентов.
+</p>
+<a class="btn primary" href="https://t.me/wurtiik">Написать мне ↗</a>
+<a class="btn secondary" href="#works">Посмотреть работы ↓</a>
+</section>
+
+<div class="stats">
+<div class="stat"><b>45</b><small>РАБОТ</small></div>
+<div class="stat"><b>4.5 ⭐</b><small>РЕЙТИНГ</small></div>
+<div class="stat"><b>24/7</b><small>НА СВЯЗИ</small></div>
+</div>
+
+<section id="works">
+<h2>Мои работы</h2>
+<div class="filters">
+<button class="filter active" data-type="all">Все</button>
+<button class="filter" data-type="premium">Премиум</button>
+<button class="filter" data-type="business">Бизнес</button>
+<button class="filter" data-type="shop">Магазины</button>
+</div>
+
+<div class="works">
+<div class="work" data-type="premium" data-title="Premium Website" data-desc="Стильный премиальный сайт с индивидуальным дизайном, анимациями и адаптацией под все устройства.">
+<div class="work-icon">✦</div><div class="work-info"><h3>Premium Website</h3><p>Премиальный дизайн</p><div class="price">от 25 000 ₽</div></div><div class="arrow">›</div>
+</div>
+
+<div class="work" data-type="business" data-title="Business Website" data-desc="Современный многостраничный сайт компании с услугами, преимуществами и формой заявки.">
+<div class="work-icon">⌂</div><div class="work-info"><h3>Business Website</h3><p>Сайт для компании</p><div class="price">от 15 000 ₽</div></div><div class="arrow">›</div>
+</div>
+
+<div class="work" data-type="shop" data-title="Online Store" data-desc="Интернет-магазин с каталогом, карточками товаров и удобной навигацией.">
+<div class="work-icon">▣</div><div class="work-info"><h3>Online Store</h3><p>Интернет-магазин</p><div class="price">от 30 000 ₽</div></div><div class="arrow">›</div>
+</div>
+
+<div class="work" data-type="business" data-title="Landing Page" data-desc="Продающий одностраничный сайт для презентации услуг и получения заявок.">
+<div class="work-icon">↗</div><div class="work-info"><h3>Landing Page</h3><p>Продающий лендинг</p><div class="price">от 8 000 ₽</div></div><div class="arrow">›</div>
+</div>
+</div>
+</section>
+
+<div class="about">
+<h2>Почему WURTIK?</h2>
+✓ Современный дизайн<br>
+✓ Адаптация под телефоны<br>
+✓ Удобный интерфейс<br>
+✓ Индивидуальный подход<br>
+✓ Разработка под задачи клиента
+</div>
+
+<a class="btn primary" href="https://t.me/wurtiik">Заказать сайт ↗</a>
+<div class="footer">WURTIK © 2026 · Все права защищены</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close" onclick="closeModal()">✕</button>
+<h2 id="modalTitle"></h2>
+<p id="modalDesc" style="color:#b9bdcc;line-height:1.6"></p>
+<a class="btn primary" href="https://t.me/wurtiik">Заказать похожий сайт</a>
+</div>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+const filters=document.querySelectorAll('.filter');
+const works=document.querySelectorAll('.work');
+
+filters.forEach(button=>{
+button.onclick=()=>{
+filters.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+works.forEach(work=>{
+work.style.display=button.dataset.type==='all'||work.dataset.type===button.dataset.type?'flex':'none';
+});
+};
+});
+
+works.forEach(work=>{
+work.onclick=()=>{
+document.getElementById('modalTitle').textContent=work.dataset.title;
+document.getElementById('modalDesc').textContent=work.dataset.desc;
+document.getElementById('modal').classList.add('show');
+};
+});
+
+function closeModal(){
+document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('modal').onclick=e=>{
+if(e.target.id==='modal')closeModal();
+};
+</script>
+</body>
+</html>
