@@ -7,153 +7,154 @@
 <title>WURTIK | Portfolio</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080910;color:white;font-family:Arial,sans-serif;padding:18px 15px 40px}
-.app{max-width:520px;margin:auto}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.logo{font-size:21px;font-weight:900;letter-spacing:3px}
-.online{color:#55e6bd;font-size:12px}
-.hero{padding:25px 20px;border-radius:23px;background:linear-gradient(140deg,#242047,#131522 70%);border:1px solid #ffffff15}
-.avatar{width:65px;height:65px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,#a18aff,#6650e9);font-size:29px;font-weight:900}
-h1{font-size:30px;margin:17px 0 5px}
-.username{color:#a696ff}
-.bio{color:#c1c3d0;font-size:14px;line-height:1.6}
-.btn{display:block;text-align:center;padding:15px;border-radius:13px;text-decoration:none;font-weight:bold;margin-top:12px}
-.primary{background:#806bff;color:white}
-.secondary{background:#ffffff12;color:white}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 30px}
-.stat{background:#141622;padding:16px 5px;border-radius:15px;text-align:center;border:1px solid #ffffff0d}
-.stat b{font-size:23px}
-.stat small{display:block;color:#9296a9;font-size:10px;margin-top:6px}
-h2{font-size:21px;margin-bottom:15px}
-.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
-.filter{flex-shrink:0;padding:10px 14px;border:0;border-radius:20px;background:#191b29;color:#aaa;font-weight:bold}
-.filter.active{background:#806bff;color:white}
-.works{display:grid;gap:12px}
-.work{background:#151724;border:1px solid #ffffff10;padding:17px;border-radius:17px;display:flex;align-items:center;gap:14px;cursor:pointer}
-.work-icon{width:53px;height:53px;border-radius:15px;display:grid;place-items:center;background:#282443;font-size:24px;flex-shrink:0}
-.work-info{flex:1}
-.work-info h3{margin:0 0 7px;font-size:15px}
-.work-info p{margin:0;color:#969bad;font-size:12px}
-.price{color:#a696ff;font-weight:bold;margin-top:9px;font-size:13px}
-.arrow{color:#999;font-size:23px}
-.about{background:#151724;padding:19px;border-radius:17px;margin-top:25px;line-height:1.6;color:#b9bdcc;font-size:13px}
-.footer{text-align:center;color:#666c80;font-size:11px;margin-top:25px}
-.modal{display:none;position:fixed;inset:0;background:#000c;align-items:flex-end;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-content{width:100%;max-width:500px;background:#191b29;border-radius:22px;padding:22px}
-.close{float:right;background:#333;color:white;border:0;padding:8px 12px;border-radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#090812;color:white;padding:18px}
+.container{max-width:650px;margin:auto}
+.hero{text-align:center;padding:32px 18px;border:1px solid #392451;border-radius:25px;background:linear-gradient(145deg,#211438,#100e1b)}
+.avatar{width:115px;height:115px;object-fit:cover;border-radius:50%;border:3px solid #a855f7;box-shadow:0 0 25px #9333ea;margin-bottom:15px}
+.logo{font-size:39px;font-weight:900;letter-spacing:5px;text-shadow:0 0 22px #a855f7}
+.username{color:#bd8cff;margin-top:8px}
+.description{color:#c3bdce;line-height:1.6;margin:18px 0}
+.button{display:inline-block;background:linear-gradient(90deg,#9333ea,#6d28d9);color:white;text-decoration:none;padding:14px 23px;border-radius:13px;font-weight:bold;border:0;cursor:pointer}
+.stats{display:flex;justify-content:space-around;gap:10px;margin-top:25px}
+.stat strong{display:block;font-size:19px}
+.stat span{color:#aaa1b7;font-size:12px}
+h2{font-size:23px;margin:30px 0 16px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.filter{border:1px solid #45345f;background:#171322;color:#ddd;border-radius:20px;padding:10px 15px;white-space:nowrap;cursor:pointer}
+.filter.active{background:#8136cf;color:white}
+.cards{display:grid;gap:13px;margin-top:15px}
+.card{background:#15121f;border:1px solid #302640;border-radius:18px;padding:20px}
+.card-icon{font-size:27px;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:#aaa3b5;font-size:14px;line-height:1.5}
+.price{color:#c28aff;font-weight:bold;margin:15px 0}
+.details{background:transparent;color:#c28aff;border:1px solid #7042a0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.about{background:#15121f;border:1px solid #302640;border-radius:18px;padding:20px;color:#c5bdcf;line-height:1.8}
+.about b{color:white}
+footer{text-align:center;color:#716a7e;font-size:12px;margin:30px 0 10px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-content{width:100%;max-width:400px;background:#1a1425;border:1px solid #7042a0;border-radius:20px;padding:25px}
+.modal-content p{color:#c5bdcf;line-height:1.6;margin:15px 0}
+.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="header">
-<div class="logo">WURTIK.</div>
-<div class="online">● ONLINE</div>
-</div>
-
+<main class="container">
 <section class="hero">
-<div class="avatar">W</div>
-<h1>WURTIK</h1>
+
+<img class="avatar" src="data:image/jpeg;base64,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" alt="WURTIK avatar">
+
+<div class="logo">WURTIK</div>
 <div class="username">@wurtiik</div>
-<p class="bio">
-Создаю современные сайты под ключ.
-Разрабатываю стильные лендинги, сайты для бизнеса
-и премиальные интернет-магазины.
-Помогаю брендам выглядеть дорого и привлекать клиентов.
-</p>
-<a class="btn primary" href="https://t.me/wurtiik">Написать мне ↗</a>
-<a class="btn secondary" href="#works">Посмотреть работы ↓</a>
-</section>
+<p class="description">Создаю современные сайты под ключ.<br>Стильный дизайн, удобство и адаптация под телефон.</p>
+<a class="button" href="https://t.me/wurtiik">Написать мне</a>
 
 <div class="stats">
-<div class="stat"><b>45</b><small>РАБОТ</small></div>
-<div class="stat"><b>4.5 ⭐</b><small>РЕЙТИНГ</small></div>
-<div class="stat"><b>24/7</b><small>НА СВЯЗИ</small></div>
-</div>
-
-<section id="works">
-<h2>Мои работы</h2>
-<div class="filters">
-<button class="filter active" data-type="all">Все</button>
-<button class="filter" data-type="premium">Премиум</button>
-<button class="filter" data-type="business">Бизнес</button>
-<button class="filter" data-type="shop">Магазины</button>
-</div>
-
-<div class="works">
-<div class="work" data-type="premium" data-title="Premium Website" data-desc="Стильный премиальный сайт с индивидуальным дизайном, анимациями и адаптацией под все устройства.">
-<div class="work-icon">✦</div><div class="work-info"><h3>Premium Website</h3><p>Премиальный дизайн</p><div class="price">от 25 000 ₽</div></div><div class="arrow">›</div>
-</div>
-
-<div class="work" data-type="business" data-title="Business Website" data-desc="Современный многостраничный сайт компании с услугами, преимуществами и формой заявки.">
-<div class="work-icon">⌂</div><div class="work-info"><h3>Business Website</h3><p>Сайт для компании</p><div class="price">от 15 000 ₽</div></div><div class="arrow">›</div>
-</div>
-
-<div class="work" data-type="shop" data-title="Online Store" data-desc="Интернет-магазин с каталогом, карточками товаров и удобной навигацией.">
-<div class="work-icon">▣</div><div class="work-info"><h3>Online Store</h3><p>Интернет-магазин</p><div class="price">от 30 000 ₽</div></div><div class="arrow">›</div>
-</div>
-
-<div class="work" data-type="business" data-title="Landing Page" data-desc="Продающий одностраничный сайт для презентации услуг и получения заявок.">
-<div class="work-icon">↗</div><div class="work-info"><h3>Landing Page</h3><p>Продающий лендинг</p><div class="price">от 8 000 ₽</div></div><div class="arrow">›</div>
-</div>
+<div class="stat"><strong>W</strong><span>Web design</span></div>
+<div class="stat"><strong>24/7</strong><span>На связи</span></div>
+<div class="stat"><strong>1 000 ₽</strong><span>Стартовая цена</span></div>
 </div>
 </section>
 
-<div class="about">
-<h2>Почему WURTIK?</h2>
-✓ Современный дизайн<br>
-✓ Адаптация под телефоны<br>
-✓ Удобный интерфейс<br>
-✓ Индивидуальный подход<br>
-✓ Разработка под задачи клиента
+<h2>Мои услуги</h2>
+<div class="filters">
+<button class="filter active" data-filter="all">Все</button>
+<button class="filter" data-filter="premium">Премиум</button>
+<button class="filter" data-filter="business">Бизнес</button>
+<button class="filter" data-filter="shop">Магазины</button>
 </div>
 
-<a class="btn primary" href="https://t.me/wurtiik">Заказать сайт ↗</a>
-<div class="footer">WURTIK © 2026 · Все права защищены</div>
-</div>
+<section class="cards">
+<article class="card" data-category="premium">
+<div class="card-icon">💎</div><h3>Premium Website</h3>
+<p>Современный сайт с индивидуальным дизайном и эффектной подачей.</p>
+<div class="price">от 1 000 ₽</div>
+<button class="details" data-title="Premium Website" data-description="Премиальный сайт с индивидуальным дизайном. Итоговая стоимость зависит от сложности и количества страниц.">Подробнее</button>
+</article>
+
+<article class="card" data-category="business">
+<div class="card-icon">🏢</div><h3>Business Website</h3>
+<p>Сайт для компании, мастера или небольшого бизнеса.</p>
+<div class="price">от 1 000 ₽</div>
+<button class="details" data-title="Business Website" data-description="Сайт для бизнеса с информацией об услугах, контактами и удобной структурой.">Подробнее</button>
+</article>
+
+<article class="card" data-category="shop">
+<div class="card-icon">🛍️</div><h3>Online Store</h3>
+<p>Витрина товаров с категориями, описаниями и контактами для заказа.</p>
+<div class="price">от 1 000 ₽</div>
+<button class="details" data-title="Online Store" data-description="Интернет-витрина для товаров. Функциональность и цена согласуются отдельно перед заказом.">Подробнее</button>
+</article>
+
+<article class="card" data-category="premium">
+<div class="card-icon">🚀</div><h3>Landing Page</h3>
+<p>Одностраничный сайт для презентации товара, услуги или проекта.</p>
+<div class="price">от 1 000 ₽</div>
+<button class="details" data-title="Landing Page" data-description="Продающий одностраничный сайт с описанием предложения и кнопкой связи.">Подробнее</button>
+</article>
+</section>
+
+<h2>Почему WURTIK?</h2>
+<section class="about">
+<p>✦ <b>Современный дизайн</b> — аккуратный и стильный внешний вид.</p>
+<p>✦ <b>Адаптация</b> — сайты удобно открывать на телефоне.</p>
+<p>✦ <b>Обсуждение</b> — сначала согласуем задачу и стоимость.</p>
+<p>✦ <b>Под ключ</b> — помогу подготовить сайт к публикации.</p>
+</section>
+
+<h2>Есть идея?</h2>
+<section class="about">
+<p>Расскажи, какой сайт тебе нужен. Обсудим детали и стоимость.</p><br>
+<a class="button" href="https://t.me/wurtiik">Заказать сайт</a>
+</section>
+
+<footer>WURTIK © 2026</footer>
+</main>
 
 <div class="modal" id="modal">
 <div class="modal-content">
-<button class="close" onclick="closeModal()">✕</button>
-<h2 id="modalTitle"></h2>
-<p id="modalDesc" style="color:#b9bdcc;line-height:1.6"></p>
-<a class="btn primary" href="https://t.me/wurtiik">Заказать похожий сайт</a>
+<button class="close" id="close">&times;</button>
+<h3 id="modalTitle"></h3>
+<p id="modalDescription"></p>
+<a class="button" href="https://t.me/wurtiik">Обсудить заказ</a>
 </div>
 </div>
 
 <script>
-const tg=window.Telegram?.WebApp;
+const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-const filters=document.querySelectorAll('.filter');
-const works=document.querySelectorAll('.work');
+const filters=document.querySelectorAll(".filter");
+const cards=document.querySelectorAll(".card");
 
 filters.forEach(button=>{
-button.onclick=()=>{
-filters.forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-works.forEach(work=>{
-work.style.display=button.dataset.type==='all'||work.dataset.type===button.dataset.type?'flex':'none';
+button.addEventListener("click",()=>{
+filters.forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+const category=button.dataset.filter;
+cards.forEach(card=>{
+card.style.display=category==="all"||card.dataset.category===category?"block":"none";
 });
-};
 });
-
-works.forEach(work=>{
-work.onclick=()=>{
-document.getElementById('modalTitle').textContent=work.dataset.title;
-document.getElementById('modalDesc').textContent=work.dataset.desc;
-document.getElementById('modal').classList.add('show');
-};
 });
 
-function closeModal(){
-document.getElementById('modal').classList.remove('show');
-}
+const modal=document.getElementById("modal");
+document.querySelectorAll(".details").forEach(button=>{
+button.addEventListener("click",()=>{
+document.getElementById("modalTitle").textContent=button.dataset.title;
+document.getElementById("modalDescription").textContent=button.dataset.description;
+modal.style.display="flex";
+});
+});
 
-document.getElementById('modal').onclick=e=>{
-if(e.target.id==='modal')closeModal();
-};
+document.getElementById("close").addEventListener("click",()=>{
+modal.style.display="none";
+});
+modal.addEventListener("click",event=>{
+if(event.target===modal)modal.style.display="none";
+});
 </script>
 </body>
 </html>
+
